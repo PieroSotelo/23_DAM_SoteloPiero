@@ -1,98 +1,116 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import React, { useState } from "react";
+import { View, Text, StyleSheet, Button, Alert, } from "react-native";
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+export default function Index() {
+  const [colorFondo, setColorFondo] = useState("#1E293B");
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
+  const cambiarColor = () => {
+    const colores = [
+      "#1E293B",
+      "#2563EB",
+      "#16A34A",
+      "#DC2626",
+      "#7C3AED",
+      "#EA580C",
+    ];
+
+    const colorAleatorio =
+      colores[Math.floor(Math.random() * colores.length)];
+
+    setColorFondo(colorAleatorio);
+
+    Alert.alert(
+      "¡Hola!",
+      "El color de fondo ha cambiado"
     );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+  };
+
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+    <View
+      style={[
+        styles.container,
+        { backgroundColor: colorFondo }
+      ]}
+    >
+      <View style={styles.card}>
+        <Text style={styles.titulo}>👋 Hola Mundo</Text>
 
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+        <Text style={styles.nombre}>
+          Piero Jesus Sotelo Medrano
+        </Text>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+        <Text style={styles.carrera}>
+          🎓 Análisis de Sistemas Empresariales
+        </Text>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+        <Text style={styles.ciclo}>
+          📚 IV Ciclo
+        </Text>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+        <Text style={styles.emoji}>💻</Text>
+
+        <Text style={styles.fecha}>
+          📅 {new Date().toLocaleDateString()}
+        </Text>
+
+        <Button
+          title="Saludar"
+          onPress={cambiarColor}
+        />
+      </View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
+    justifyContent: "center",
+    alignItems: "center",
   },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
+
+  card: {
+    width: "85%",
+    backgroundColor: "#FFFFFF",
+    borderRadius: 15,
+    padding: 20,
+    elevation: 8,
+    alignItems: "center",
   },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+
+  titulo: {
+    fontSize: 30,
+    color: "#2563EB",
+    fontWeight: "bold",
+    marginBottom: 15,
   },
-  title: {
-    textAlign: 'center',
+
+  nombre: {
+    fontSize: 22,
+    color: "#111827",
+    marginBottom: 10,
   },
-  code: {
-    textTransform: 'uppercase',
+
+  carrera: {
+    fontSize: 18,
+    color: "#16A34A",
+    marginBottom: 10,
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+
+  ciclo: {
+    fontSize: 16,
+    color: "#DC2626",
+    marginBottom: 10,
+  },
+
+  emoji: {
+    fontSize: 50,
+    marginBottom: 10,
+  },
+
+  fecha: {
+    fontSize: 14,
+    color: "#6B7280",
+    marginBottom: 20,
   },
 });
